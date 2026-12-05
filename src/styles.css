@@ -378,3 +378,8 @@ ul.areas span { font-size: var(--fs-1); line-height: 1.4; color: color-mix(in sr
   .hero-inner { container-type: inline-size; }
   .hero h1 { font-size: min(clamp(2.4rem, 0.6rem + 3.9vw, 5rem), 8.5cqi); white-space: nowrap; }
 }
+
+/* Product demo video */
+.demo { margin: 0; }
+.demo video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 14px; background: var(--bg-2); }
+.demo figcaption { margin-top: 10px; font-size: var(--fs-1); color: var(--fg-soft); }
