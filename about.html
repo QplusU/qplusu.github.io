@@ -10,8 +10,7 @@
       var KEY="theme-override";
       function resolve(){var q=/[?&]theme=(dark|light)/.exec(location.search);if(q)return q[1];
         try{var o=sessionStorage.getItem(KEY);if(o==="dark"||o==="light")return o;}catch(e){}
-        if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)return "dark";
-        var h=new Date().getHours();return (h>=7&&h<19)?"light":"dark";}
+        return "dark";}
       function apply(){var m=resolve();document.documentElement.setAttribute("data-theme",m);
         var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=m==="dark"?"#0B1426":"#F2ECE1";}
       apply();setInterval(apply,60000);
