@@ -102,8 +102,6 @@ main { padding: 96px var(--gutter) 96px; max-width: var(--maxw); margin-inline: 
 /* start screen */
 .start { min-height: calc(100vh - 200px); display: grid; align-content: center; gap: 28px; max-width: 760px; padding: 48px 0; }
 .start h1 { font-size: clamp(2.3rem, 0.9rem + 3.3vw, 4rem); line-height: 1.02; letter-spacing: -0.035em; }
-.drop { border: 1px dashed var(--line-strong); border-radius: 14px; padding: 20px; display: grid; gap: 16px; background: var(--card); }
-.drop.over { border-style: solid; border-color: var(--accent); }
 .start .row { display: flex; flex-wrap: wrap; gap: 10px; }
 .replay { max-width: 860px; min-height: calc(100vh - 200px); margin: 0 auto; padding: 48px 0; display: grid; align-content: center; gap: 22px; }
 .replay[hidden] { display: none; }
@@ -119,10 +117,6 @@ main { padding: 96px var(--gutter) 96px; max-width: var(--maxw); margin-inline: 
 .replay li.now .wait { color: var(--accent); animation: replaypulse .5s ease-in-out infinite alternate; }
 @keyframes replaypulse { from { opacity: .4; } to { opacity: 1; } }
 a.brand { color: inherit; text-decoration: none; }
-.actual { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; max-width: 60ch; }
-.own summary { cursor: pointer; color: var(--fg-soft); } .own .drop { margin-top: 14px; }
-.filelist { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; color: var(--fg-soft); }
-.filelist b { color: var(--fg); font-weight: 600; }
 .error { color: var(--act); }
 
 /* page head */
@@ -356,23 +350,7 @@ footer { padding: 28px var(--gutter) 36px; border-top: 1px solid var(--line); co
       <button class="btn solid" data-example="regional-bank">Financial services</button>
       <button class="btn solid" data-example="health-system">Healthcare</button>
     </div>
-    <p class="actual"><b>This is an actual scan, not a preview.</b> Our scanner connected to real running servers. You are seeing its recorded results<span id="scandate"></span>.</p>
-    <details class="own"><summary>Open your own results</summary>
-      <div class="drop" id="drop">
-        <p class="soft">Choose an intake run folder (<span class="mono">build/&lt;profile&gt;/</span>) or drop its files here:
-          <span class="mono">inventory.json</span> or <span class="mono">inventory.cdx.json</span>, and if you have them
-          <span class="mono">audit.csv</span>, <span class="mono">coverage.md</span> and <span class="mono">score.md</span>.</p>
-        <div class="row">
-          <button class="btn" id="pickfolder">Open a run folder</button>
-          <button class="btn" id="pickfiles">Open files</button>
-        </div>
-        <ul class="filelist" id="filelist"></ul>
-        <p class="soft">Files are read in this browser tab. This page cannot make network requests.</p>
-      </div>
-    </details>
     <p class="error" id="error" hidden></p>
-    <input type="file" id="infolder" webkitdirectory multiple hidden>
-    <input type="file" id="infiles" multiple accept=".json,.csv,.md" hidden>
   </div>
 
   <div class="replay" id="replay" role="region" aria-labelledby="replaytitle" hidden>
@@ -963,16 +941,16 @@ function cardCerts(m) {
   return [h("h2", null, "Certificate expiry"), h("p", { class: "sub" }, `${plural(certs.length, "certificate")}, counted from the day of the scan.`),
     certs.length ? barlist(b.map(([name, test, cls]) => [name, certs.filter(test).length, cls])) : h("p", { class: "sub", style: "margin-top:18px" }, "No TLS certificates in this run."),
     soon.length ? h("ul", { class: "soon" }, soon.map(c => h("li", null, h("b", { style: "font-weight:600;overflow-wrap:anywhere" }, c.subject || c.host),
-      h("span", { class: c.expired ? "act" : "" }, c.expired ? `expired ${(c.not_after || "").slice(0, 10)}` : `${c.days} days, ${(c.not_after || "").slice(0, 10)}`)))) : null];
+      h("span", { class: c.expired ? "act" : "" }, c.expired ? `expired ${(c.not_after || "").slice(0, 10)}` : `${c.days} days`)))) : null];
 }
 
 function cardClock(m) {
-  const y0 = runYear(m), dep = LIB.clock.deprecated_after + 1, dis = LIB.clock.disallowed_after + 1, end = dis + 3, a = dep - Math.floor(y0), b = dis - dep, c = end - dis;
+  const y0 = runYear({}), dep = LIB.clock.deprecated_after + 1, dis = LIB.clock.disallowed_after + 1, end = dis + 3, a = dep - Math.floor(y0), b = dis - dep, c = end - dis;
   const classical = m.systems.filter(s => s.audit && !s.gap && s.pq < s.eps.length).length, S = m.systems.filter(s => s.audit).length;
   return [h("h2", null, "The retirement clock for classical encryption"),
     h("p", { class: "sub" }, `${classical} of ${plural(S, "system")} in the audit still ${classical === 1 ? "relies" : "rely"} on the algorithms this clock retires. Dates from ${LIB.clock.name}.`),
     h("div", { class: "clock", style: `--a:${a}fr;--b:${b}fr;--c:${c}fr` },
-      h("div", { class: "band" }, h("div", { class: "now", style: `left:${((y0 - Math.floor(y0)) / a * 100).toFixed(1)}%` }, h("span", null, "Scan date"))), h("div", { class: "band z1" }), h("div", { class: "band z2" }),
+      h("div", { class: "band" }, h("div", { class: "now", style: `left:${((y0 - Math.floor(y0)) / a * 100).toFixed(1)}%` }, h("span", null, "Today"))), h("div", { class: "band z1" }), h("div", { class: "band z2" }),
       h("div", { class: "def" }, h("span", { class: "yrs" }, `Through ${dep - 1}`), h("b", null, "Approved"), h("p", null, LIB.clock.allowed_means)),
       h("div", { class: "def" }, h("span", { class: "yrs" }, `${dep} to ${dis - 1}`), h("b", null, "Deprecated"), h("p", null, LIB.clock.deprecated_means)),
       h("div", { class: "def" }, h("span", { class: "yrs" }, `From ${dis}`), h("b", null, "Disallowed"), h("p", null, LIB.clock.disallowed_means))),
@@ -1303,10 +1281,9 @@ function render(m) {
   m.systems = systems(m); splitUnreachable(m); m.issues = issues(m); m.actions = actions(m);
   document.title = `${m.organization} | Q+U Intake`;
   $("org").textContent = m.organization;
-  const when = m.timestamp ? new Date(m.timestamp) : null;
   const preview = m.tools.some(t => t.startsWith("qu-sim-preview"));  // written by sim/preview.py: expected results, nothing scanned
   $("previewnote").hidden = !preview;
-  $("runmeta").textContent = [when && !isNaN(when) ? (preview ? "Preview built " : "Scanned ") + when.toISOString().slice(0, 10) : null, m.tools.length ? m.tools.join(" with ") : null,
+  $("runmeta").textContent = [m.tools.length ? m.tools.join(" with ") : null,
     `${plural(m.endpoints.length, "endpoint")} across ${plural(m.audit.length, "audit system")}`].filter(Boolean).join(", ");
   if (m.known.checks) {
     plainList("unreach", [...m.silent.map(u => h("span", null, u.site ? h("span", { class: "soft" }, u.site + "  ") : null, h("span", { class: "mono" }, u.port ? `${u.hostname}:${u.port}` : u.hostname), h("span", { class: "soft" }, /^open\b/i.test(u.status || "") ? `  ${u.status}` : `  no answer${u.status && !/no result/i.test(u.status) ? " (" + String(u.status).replace(/_/g, " ") + ")" : ""}`))),
@@ -1330,7 +1307,7 @@ function render(m) {
 /* ---------- opening ---------- */
 
 /* Plays a saved scan back, one system at a time, before showing its results. Every line comes from the run
-   itself; only the pace is made up. The dashboard that follows gives the date of the scan. */
+   itself; only the pace is made up. */
 function replay(m, done) {
   const scanner = m.tools.filter(t => !/^qu-/.test(t)).map(t => t.split(" ")[0]).join(" and ") || "the scanner";
   const rows = [
@@ -1363,13 +1340,12 @@ function replay(m, done) {
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 function open(named, withReplay) {  // named: [{name, text}]
-  const files = {}, found = [];
+  const files = {};
   for (const f of named) {
     const hit = classify(f.name, f.text); if (!hit) continue;
     const [kind, data] = hit;
-    if (!(kind in files)) { files[kind] = data; found.push([f.name, kind]); }
+    if (!(kind in files)) files[kind] = data;
   }
-  $("filelist").replaceChildren(...found.map(([name, kind]) => h("li", null, h("b", null, name), `  ${KIND_LABEL[kind]}`)));
   const err = $("error");
   if (!files.inventory && !files.cdx) {
     err.textContent = named.length
@@ -1398,33 +1374,26 @@ async function walk(entry, out) {
   }
 }
 
-$("pickfolder").onclick = () => $("infolder").click();
-$("pickfiles").onclick = () => $("infiles").click();
-$("infolder").onchange = $("infiles").onchange = async ev => { open(await readAll(ev.target.files)); ev.target.value = ""; };
 for (const b of document.querySelectorAll("[data-example]")) b.onclick = () => {
   const ex = JSON.parse($("examples").textContent)[b.dataset.example];
   open(Object.entries(ex).map(([name, text]) => ({ name, text })), true);
 };
 $("another").onclick = () => { $("app").hidden = true; $("seg").hidden = true; $("another").hidden = true; $("start").hidden = false;
-  $("filelist").replaceChildren(); window.scrollTo(0, 0); };
+  window.scrollTo(0, 0); };
 $("q").addEventListener("input", renderRows); $("iq").addEventListener("input", () => renderIssues(MODEL));
 if (location.hash.slice(1) in AUD) PERSONA = location.hash.slice(1);
 for (const b of $("seg").children) b.onclick = () => { PERSONA = b.dataset.p; renderPersona(); };
 
-/* The date comes from the scans themselves. */
-{
-  const dates = Object.values(JSON.parse($("examples").textContent)).map(x => fromCdx(JSON.parse(x["inventory.cdx.json"])).timestamp.slice(0, 10));
-  const say = d => new Date(d).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
-  $("scandate").textContent = " from " + [...new Set(dates)].sort().map(say).join(" and ");
+/* On the website this page is simulation.html, next to the main page, so the logo leads back there. */
+if (/\/simulation(\.html)?$/.test(location.pathname)) {
+  const b = document.querySelector(".brand");
+  b.replaceWith(h("a", { class: "brand", href: "index.html", "aria-label": "Q+U, main page" }, ...b.childNodes));
 }
-/* On the website the logo leads back to the main page. */
-if (/^https?:$/.test(location.protocol)) { const b = document.querySelector(".brand"); b.replaceWith(h("a", { class: "brand", href: "./", "aria-label": "Q+U, home" }, ...b.childNodes)); }
 
-const drop = $("drop");
-window.addEventListener("dragover", ev => { ev.preventDefault(); drop.classList.add("over"); });
-window.addEventListener("dragleave", ev => { if (!ev.relatedTarget) drop.classList.remove("over"); });
+/* For the team: a run folder dropped on the page opens in the viewer (see frontend/README.md). */
+window.addEventListener("dragover", ev => ev.preventDefault());
 window.addEventListener("drop", async ev => {
-  ev.preventDefault(); drop.classList.remove("over");
+  ev.preventDefault();
   const entries = [...(ev.dataTransfer.items || [])].map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean);
   const out = [];
   if (entries.length) for (const e of entries) await walk(e, out); else out.push(...ev.dataTransfer.files);

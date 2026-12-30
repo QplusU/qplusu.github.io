@@ -8,7 +8,7 @@ A single static page: `index.html`, one stylesheet, two canvas scripts, a handfu
 
 ```
 index.html          the page
-simulation.html     scan simulation: pick a fictional company, see its recorded scan
+simulation.html     scan simulation: pick a fictional company, see its scan results
 src/styles.css      tokens, layout, components, light and dark themes
 src/radar.js        hero: the 3D sequencing disc
 src/wave.js         contact section: the particle wave with the hoop
@@ -22,8 +22,7 @@ assets/galaxy.jpg   backdrop, 2600 px wide
 ### The scan simulation
 
 The "See a scan simulation" button opens `simulation.html`, which offers two fictional companies,
-Financial services and Healthcare. Both are recorded results of actual scans, not previews, and the
-page says so with the scan date.
+Financial services and Healthcare, and shows their saved scan results.
 
 It is a plain copy of `frontend/index.html` from the private platform repo and needs nothing else
 to run. Don't edit it here: change it there and copy it again.
