@@ -8,6 +8,7 @@ A single static page: `index.html`, one stylesheet, two canvas scripts, a handfu
 
 ```
 index.html          the page
+simulation.html     scan simulation: pick a fictional company, see its recorded scan
 src/styles.css      tokens, layout, components, light and dark themes
 src/radar.js        hero: the 3D sequencing disc
 src/wave.js         contact section: the particle wave with the hoop
@@ -17,6 +18,15 @@ assets/team/        founder photos (800 x 800, grey background)
 assets/galaxy.jpg   backdrop, 2600 px wide
 .nojekyll           tells Pages to serve the files as they are
 ```
+
+### The scan simulation
+
+The "See a scan simulation" button opens `simulation.html`, which offers two fictional companies,
+Financial services and Healthcare. Both are recorded results of actual scans, not previews, and the
+page says so with the scan date.
+
+It is a plain copy of `frontend/index.html` from the private platform repo and needs nothing else
+to run. Don't edit it here: change it there and copy it again.
 
 ---
 
@@ -88,12 +98,12 @@ The page is one column of full-width bands, each with its content in a centred w
 
 ```
 ┌──────────────────────────────────────────────────────┐
-│ [Q+U]              ( Problem Insight … Talk to us ☾ ) │  fixed pill nav
+│ [Q+U]             ( Problem Insight … Talk to us ☾ ) │  fixed pill nav
 ├──────────────────────────────────────────────────────┤
-│  HELPING YOU MIGRATE…        ┌──────────────────┐   │
-│  Post-quantum readiness,     │   3D disc canvas  │   │  hero: 11 / 9 grid
-│  made knowable.              │                  │   │  min 100svh, max 900px
-│  [Talk to us] [See scanner]  └──────────────────┘   │
+│  HELPING YOU MIGRATE…        ┌──────────────────┐    │
+│  Post-quantum readiness,     │  3D disc canvas  │    │  hero: 11 / 9 grid
+│  made knowable.              │                  │    │  min 100svh, max 900px
+│  [Talk to us] [See scanner]  └──────────────────┘    │
 │  universe / known unknown      EXPOSURE 42%  ■ ■     │
 ├──────────────┬──────────────┬────────────────────────┤
 │  2030        │  5%          │  62%                   │  stats band, 3 columns
@@ -113,8 +123,8 @@ The page is one column of full-width bands, each with its content in a centred w
 │                  Let's talk.  [GitHub] [Issue]       │  centred call to action
 │              ~~~ particle wave with hoop ~~~         │
 ├──────────────────────────────────────────────────────┤
-│  principle  ·  © 2026 Q+U · Photo: NASA               │  footer
-│  NASA credit and the unknown / known-unknown line     │
+│  principle  ·  © 2026 Q+U · Photo: NASA              │  footer
+│  NASA credit and the unknown / known-unknown line    │
 └──────────────────────────────────────────────────────┘
 ```
 
